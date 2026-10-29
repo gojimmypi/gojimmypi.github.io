@@ -43,6 +43,7 @@ Various sites to find gojimmypi:
 * [MyMiniFactory](https://www.myminifactory.com/users/gojimmypi)
 * [MakerWorld](https://makerworld.com/en/@gojimmypi)
 * [Cults3D](https://cults3d.com/en/users/gojimmypi)
+* [youtube.com/@gojimmypi](https://www.youtube.com/@gojimmypi)
 
 The [source code for this web site](https://github.com/gojimmypi/gojimmypi.github.io) is based on a [fork](https://github.com/gojimmypi/gridster-jekyll-theme) 
 of the [ickc fork](https://github.com/ickc/gridster-jekyll-theme),

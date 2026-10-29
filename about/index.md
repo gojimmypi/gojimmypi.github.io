@@ -109,6 +109,7 @@ Various sites to find me:
 * [MyMiniFactory](https://www.myminifactory.com/users/gojimmypi)
 * [MakerWorld](https://makerworld.com/en/@gojimmypi)
 * [Cults3D](https://cults3d.com/en/users/gojimmypi)
+* [youtube.com/@gojimmypi](https://www.youtube.com/@gojimmypi)
 
 ## About this site
 
