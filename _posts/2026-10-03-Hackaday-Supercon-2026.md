@@ -21,11 +21,15 @@ tags:
 
 ## The Road to DOOM on an FPGA - Building a Soft-Logic Computer with Open Source Tools
 
-Stay tuned for notes and slides on Supercon 2026 in Pasadena, CA. (Available after the event)
+Notes and slides from Supercon 2026 in Pasadena, CA.
 
 [https://hackaday.io/superconference](https://hackaday.io/superconference/)
 
-In the meantime, check out the following related links for more information on Hazard3 Doom, ULX3S, and more:
+[![The Road To Doom](../images/The-Road-To-Doom.png)](https://www.youtube.com/watch?v=QcHnc027RgA&t=71s)
+
+[slides](../docs/The-Road-to-DOOM-on-an-FPGA.pdf)
+
+Additional related links for more information on Hazard3 Doom, ULX3S, and more:
 
 ## Demo
 
@@ -33,7 +37,7 @@ In the meantime, check out the following related links for more information on H
 
 ## Hazard3
 
-Literally the core of the Hazard3 Doom project.
+The core of the Hazard3 Doom project.
 
 - [github.com/Wren6991/Hazard3](https://github.com/Wren6991/Hazard3) Luke's Hazard3; 3-stage RISC-V processor, included in Hazard3 Doom as a submodule.
 - [wren.wtf/hazard3/doc](https://wren.wtf/hazard3/doc/) Luke's Hazard3 RISC-V Documentation.
@@ -87,6 +91,7 @@ Code generator, used for DDR3 controller for Hazard3-Doom.
 
 - [enjoy-digital/litedram](https://github.com/enjoy-digital/litedram) - The DDR3 controller used in Hazard3 Doom.
 - [LiteX BIOS](https://github.com/enjoy-digital/litex/tree/master/litex/soc/software/bios)
+- [BrunoLevy/learn-fpga/litex-boards](https://github.com/BrunoLevy/learn-fpga/blob/master/LiteX/litex-boards.md) Learn more about LiteX.
 - [MicroPython on LiteX: Python at both ends](https://enjoy-digital.github.io/posts/micropython-on-litex/)
 
 ## wolfSSL
@@ -135,6 +140,7 @@ Some of the many available RPi Carriers for ULX4M and ULX5M boards:
 - [pinout](https://pinout.readthedocs.io/en/latest/)
 - [fpgas.online](https://fpgas.online/)
 - [DOOM on Bare-Metal FPGA by mummanajagadeesh](https://mummanajagadeesh.github.io/blogs/doom-on-de0-nano-fpga/)
+- [YosysHQ/nerv](https://github.com/YosysHQ/nerv) - Naive Educational RISC-V Processor
 
 ## Supercon 2019 Badge
 
@@ -170,9 +176,19 @@ The FPGA on the [ULX5M](https://github.com/intergalaktik/ulx5m-gs):
 - [github.com/olofk/serv](https://github.com/olofk/serv) Award Winning SERV RISC-V!
 - [my VLE - Verilog Language Extension for Visual Studio](https://marketplace.visualstudio.com/items?itemName=gojimmypi.gojimmypi-verilog-language-extension)
 
+## Tigard JTAG 
+
+- [Crowd Supply Tigard](https://www.crowdsupply.com/securinghw/tigard), and YouTube video [Tigard: An open source FT2232H-based, multi-protocol, multi-voltage](https://www.youtube.com/watch?v=pF18srvJook)
+- [Tigard on Mouser](https://www.mouser.com/en/c/?q=TIGARD)
+- [github.com/tigard-tools/tigard](https://github.com/tigard-tools/tigard)
+- [1bitsquared.com/tigard](https://1bitsquared.com/products/tigard)
+- [learn.securinghardware.com](https://learn.securinghardware.com/)
+- [Circuit Python](https://circuitpython.org/blinka/securinghw_tigard/)
+- [VoidStar Security Wiki](https://voidstarsec.com/hw-hacking-lab/jtag-swd) JTAG / Debug Adapters
+
 ## Tiny Tapeout
 
-I'm scheduled to be a workshop assistant for the Tiny Tapeout workshop at Supercon 2026. Check out the following links for more information:
+I was also a workshop assistant for the Tiny Tapeout workshop at Supercon 2026. Links for more information:
 
 - [Tiny Tapeout](https://tinytapeout.com/)
 - [Tiny Tapeout Store](https://store.tinytapeout.com/)
