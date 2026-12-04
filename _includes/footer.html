@@ -60,76 +60,64 @@
 <script>
     (function () {
         function initCopyCodeButtons() {
-            // Add missing copy buttons to highlighted article code blocks.
-            document.querySelectorAll("#post-content .highlighter-rouge").forEach((block) => {
-                if (!block.querySelector("pre")) {
+            // Add buttons to article code blocks and retain manually included headers.
+            const codeBlocks = document.querySelectorAll(
+                "#post-content pre, .code-header + .highlighter-rouge pre, " +
+                ".code-header + .highlight pre, .code-header + pre"
+            );
+
+            codeBlocks.forEach((pre) => {
+                const block = pre.closest("div.highlighter-rouge")
+                    || pre.closest("figure.highlight")
+                    || pre.closest("div.highlight")
+                    || pre;
+
+                let header = block.previousElementSibling;
+                if (!header || !header.matches(".code-header")) {
+                    header = document.createElement("div");
+                    header.className = "code-header";
+                    block.before(header);
+                }
+
+
+                let button = header.querySelector(".copy-code-button");
+                if (!button) {
+                    button = document.createElement("button");
+                    button.className = "copy-code-button";
+                    header.appendChild(button);
+                }
+
+                if (button.dataset.copyInitialized === "true") {
                     return;
                 }
 
-                const previous = block.previousElementSibling;
-                if (previous && previous.matches(".code-header")) {
-                    return;
-                }
 
-                const header = document.createElement("div");
-                header.className = "code-header";
-
-                const button = document.createElement("button");
-                button.className = "copy-code-button";
                 button.type = "button";
+                button.setAttribute("aria-label", "Copy code to clipboard");
                 button.title = "Copy this code segment to clipboard";
+                button.dataset.copyInitialized = "true";
 
-                header.appendChild(button);
-                block.before(header);
-            });
+                let resetTimer;
+                function resetButton() {
+                    button.classList.remove("copied");
+                    button.setAttribute("aria-label", "Copy code to clipboard");
+                }
 
-            const codeBlocks = document.querySelectorAll(".code-header + .highlighter-rouge");
-            const copyCodeButtons = document.querySelectorAll(".copy-code-button");
-
-            if (copyCodeButtons.length === 0) {
-                return;
-            }
-
-            if (codeBlocks.length === 0) {
-                {%- if jekyll.environment == "development" -%}
-                console.warn("Copy-code: found copy buttons but no matching code blocks (.code-header + .highlighter-rouge).");
-                {%- endif -%}
-                // Disable buttons so nothing breaks
-                copyCodeButtons.forEach((btn) => {
-                    btn.setAttribute("disabled", "disabled");
-                    btn.classList.add("copy-disabled");
-                });
-                return;
-            }
-
-            const count = Math.min(codeBlocks.length, copyCodeButtons.length);
-
-            if (count !== copyCodeButtons.length) {
-                {%- if jekyll.environment == "development" -%}
-                console.warn("Copy-code: button/block count mismatch. buttons=", copyCodeButtons.length, "blocks=", codeBlocks.length);
-                {%- endif -%}
-            }
-
-            for (let index = 0; index < count; index++) {
-                const copyCodeButton = copyCodeButtons[index];
-                const block = codeBlocks[index];
-
-                copyCodeButton.addEventListener("click", function () {
-                    const code = block.innerText;
-                    const codeAlt = block.textContent;
-
-                    if (code === "" || code === null) {
-                        window.navigator.clipboard.writeText(codeAlt);
-                    } else {
-                        window.navigator.clipboard.writeText(code);
+                button.addEventListener("click", async function () {
+                    clearTimeout(resetTimer);
+                    resetButton();
+                    try {
+                        const code = pre.querySelector("code") || pre;
+                        await navigator.clipboard.writeText(code.textContent);
+                        button.classList.add("copied");
+                        button.setAttribute("aria-label", "Code copied");
+                        resetTimer = setTimeout(resetButton, 2000);
+                    } catch (error) {
+                        console.error("Copy-code: clipboard failed", error);
+                        alert("Unable to copy code to clipboard.");
                     }
-
-                    copyCodeButton.classList.add("copied");
-                    setTimeout(function () {
-                        copyCodeButton.classList.remove("copied");
-                    }, 2000);
                 });
-            }
+            });
         }
 
         if (document.readyState === "loading") {
