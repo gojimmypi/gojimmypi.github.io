@@ -9,6 +9,12 @@ code {
     font-size: .9em;
 }
 
+
+// Block code inherits padding from its enclosing pre element.
+pre code {
+    padding: 0 !important;
+}
+
 pre {
     background-color: #f8f8f8;
     padding: 6px 10px;
