@@ -60,6 +60,29 @@
 <script>
     (function () {
         function initCopyCodeButtons() {
+            // Add missing copy buttons to highlighted article code blocks.
+            document.querySelectorAll("#post-content .highlighter-rouge").forEach((block) => {
+                if (!block.querySelector("pre")) {
+                    return;
+                }
+
+                const previous = block.previousElementSibling;
+                if (previous && previous.matches(".code-header")) {
+                    return;
+                }
+
+                const header = document.createElement("div");
+                header.className = "code-header";
+
+                const button = document.createElement("button");
+                button.className = "copy-code-button";
+                button.type = "button";
+                button.title = "Copy this code segment to clipboard";
+
+                header.appendChild(button);
+                block.before(header);
+            });
+
             const codeBlocks = document.querySelectorAll(".code-header + .highlighter-rouge");
             const copyCodeButtons = document.querySelectorAll(".copy-code-button");
 
