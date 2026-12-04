@@ -21,12 +21,14 @@ elif [[ "${1-}" != "" ]]; then
     exit 2
 fi
 
-echo "Checking archive directories"
+echo "Checking posts directories $POSTS_DIR"
 
 if [[ ! -d "$POSTS_DIR" ]]; then
     echo "ERROR: missing $POSTS_DIR directory"
     exit 2
 fi
+
+echo "Checking template directories $TEMPLATE"
 
 if [[ ! -f "$TEMPLATE" ]]; then
     echo "ERROR: missing template file: $TEMPLATE"
