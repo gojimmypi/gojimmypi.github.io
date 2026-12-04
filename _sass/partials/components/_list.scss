@@ -45,3 +45,8 @@ ul ul ul ul ul {
 ul ul ul ul ul ul {
     list-style-type: square;
 }
+
+// Improve vertical spacing between consecutive article list items.
+#post-content li + li {
+    margin-top: 0.35em;
+}
