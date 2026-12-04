@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 echo "$1"
 
+source "$(dirname -- "${BASH_SOURCE[0]}")/_local-site-dir.sh" || exit 1
+
 
 if command -v bundle &> /dev/null ; then
   echo "Confirmed bundle is installed"
@@ -35,8 +37,6 @@ fi
 
 bundle check
 
-cd "$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-
 echo "Starting in $(pwd)"
 
 # get the base url from the _config.yml file
@@ -53,14 +53,12 @@ baseurl=$(echo "$baseurl" | tr -d / )
 
 echo "Using a value of baseurl=$baseurl"
 
-SITE_DIR="$(pwd)/_site/"
-
-# Optional prompt to delete files in _site directory (yes, I've seen cached files get seemingly stuck there!')
+# Optional prompt to delete files in the local site directory (yes, I've seen cached files get seemingly stuck there!')
 if [ "$1" == "--assume-yes" ]; then
   echo "Removing files in  $SITE_DIR ..."
-  rm -Rf $SITE_DIR  
+  rm -Rf -- "$SITE_DIR"  
 else
-  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf $SITE_DIR; fi
+  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf -- "$SITE_DIR"; fi
 fi
 
 if [ "$1" == "--assume-yes" ]; then
@@ -70,7 +68,7 @@ else
   python3 -mwebbrowser http://127.0.0.1:4000/$baseurl/
 fi
 
-echo "bundle exec jekyll build --trace"
+echo "bundle exec jekyll build --trace --destination $SITE_DIR"
 
 # bundle exec jekyll serve --profile --incremental --drafts
-bundle exec jekyll build --trace
+bundle exec jekyll build --trace --destination "$SITE_DIR"

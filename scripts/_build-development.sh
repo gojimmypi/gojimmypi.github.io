@@ -10,12 +10,12 @@ set -e
 
 reset
 
-cd ../
+source "$(dirname -- "${BASH_SOURCE[0]}")/_local-site-dir.sh" || exit 1
 echo "Starting from $(pwd)"
 
 echo "$1"
 
-echo "Version 1.01"
+echo "Version 1.02"
 
 
 DEV_CONFIG="_config_dev.yml"
@@ -41,23 +41,6 @@ sed -n '/^[[:space:]]*#/d;/^[[:space:]]*$/d;p' "$DEV_CONFIG"
 
 ./scripts/check_no_underscores.sh _posts
 
-
-echo "Confirming none of the site top-level directories conflict with repo names"
-
-conflicts="$(
-    comm -12 \
-        <(curl -fsSL "https://api.github.com/users/gojimmypi/repos?per_page=500" \
-            | python3 -c 'import sys,json; print("\n".join(r["name"] for r in json.load(sys.stdin)))' \
-            | sort -u) \
-        <(find ./_site -mindepth 1 -maxdepth 1 -type d -printf "%f\n" | sort -u)
-)"
-
-if [ -n "$conflicts" ]; then
-    echo "$conflicts"
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo "Warning: site top-level directory collides with GitHub repo name"
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-fi
 
 # for GH Pages / GitHub Pages and Jekyll install, see:
 # https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
@@ -116,7 +99,6 @@ baseurl=$(echo "$baseurl" | tr -d '"' )
 
 echo "Using a value of baseurl=$baseurl"
 
-SITE_DIR="$(pwd)/_site/"
 TAG_DIR="$(pwd)/tag/"
 
 if [ "$1" == "" ]; then
@@ -125,16 +107,16 @@ if [ "$1" == "" ]; then
   echo ""
 fi
 
-# Optional prompt to delete files in _site directory (yes, I've seen cached files get seemingly stuck there!')
+# Optional prompt to delete files in the local site directory (yes, I've seen cached files get seemingly stuck there!')
 if [ "$1" == "--assume-yes" ]; then
-  # we have a chicken-and-egg problem with the tag directory: it needs to get copied FROM the _site directory, AFTER generation, but it gets copied before - so we need to wipe it out
+  # we have a chicken-and-egg problem with the tag directory: it needs to get copied FROM the generated site directory, AFTER generation, but it gets copied before - so we need to wipe it out
   echo "Removing files in  $TAG_DIR ..."
-  rm -Rf $TAG_DIR
+  rm -Rf -- "$TAG_DIR"
 
   echo "Removing files in  $SITE_DIR ..."
-  rm -Rf $SITE_DIR
+  rm -Rf -- "$SITE_DIR"
 else
-  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf $SITE_DIR;  rm -Rf $TAG_DIR;  fi
+  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf -- "$SITE_DIR";  rm -Rf -- "$TAG_DIR";  fi
 fi
 
 echo ""
@@ -159,19 +141,36 @@ else
     fi
 fi
 
-echo "bundle exec jekyll clean"
-bundle exec jekyll clean
+echo "bundle exec jekyll clean --destination $SITE_DIR"
+bundle exec jekyll clean --destination "$SITE_DIR"
 
 # we'll gnerate a full website without serving it up to allow for a manual copy of site tag files
-echo "[optional] bundle exec jekyll build --trace"
-bundle exec jekyll build --trace
+echo "bundle exec jekyll build --trace --destination $SITE_DIR"
+bundle exec jekyll build --trace --destination "$SITE_DIR"
+
+echo "Confirming none of the site top-level directories conflict with repo names"
+
+conflicts="$(
+    comm -12 \
+        <(curl -fsSL "https://api.github.com/users/gojimmypi/repos?per_page=500" \
+            | python3 -c 'import sys,json; print("\n".join(r["name"] for r in json.load(sys.stdin)))' \
+            | sort -u) \
+        <(find "$SITE_DIR" -mindepth 1 -maxdepth 1 -type d -printf "%f\n" | sort -u)
+)"
+
+if [ -n "$conflicts" ]; then
+    echo "$conflicts"
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+    echo "Warning: site top-level directory collides with GitHub repo name"
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+fi
 
 echo ""
-echo "Fix for tag pages: manually copy from _site/tag/* to ./tag/  (using previously generated files!)"
+echo "Fix for tag pages: manually copy from $SITE_DIR/tag/* to ./tag/  (using previously generated files!)"
 
-echo "Copy in $(pwd) using command: cp --recursive ./_site/tag/* ./tag"
+echo "Copy in $(pwd) from $SITE_DIR/tag/ to ./tag/"
 mkdir -p ./tag
-cp --recursive ./_site/tag/* ./tag
+cp --recursive "$SITE_DIR"/tag/* ./tag
 echo "Copy complete."
 echo ""
 
@@ -204,10 +203,10 @@ echo "Here we go! TAG_DIR=$TAG_DIR, "
     done
 } >> "$README"
 
-python3 -m json.tool ./_site/search.json >/dev/null && echo "OK: valid JSON"
+python3 -m json.tool "$SITE_DIR/search.json" >/dev/null && echo "OK: valid JSON"
 
 echo "Ensure all tag files use LF line endings"
 dos2unix tag/**/*.html > /dev/null 2>&1
 
-echo "running: bundle exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts"
-bundle                exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts
+echo "running: bundle exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination $SITE_DIR"
+bundle                exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination "$SITE_DIR"
