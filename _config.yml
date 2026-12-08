@@ -6,7 +6,7 @@
 #
 title: "Blogs by gojimmypi"
 copyright_owner: "gojimmypi"     # put your copyright info here excluding the (c) sign. It will appear in the footer
-copyright_year:  "2015-2025"     # normally visible, hidden on narrow screens in footer
+copyright_year:  "2015-2026"     # normally visible, hidden on narrow screens in footer
 
 description: "Embedded, FPGA, wolfSSL, ESP32, Arduino, and hardware projects."
 domain: gojimmypi.github.io      # If you want to force HTTPS, put down the domain without the http: e.g. example.com
