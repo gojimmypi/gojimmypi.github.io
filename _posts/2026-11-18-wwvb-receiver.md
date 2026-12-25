@@ -176,3 +176,5 @@ of valuable information there. It is specific to the European DCF77 at 77.5 kHz 
 - [github.com/harlock974/time-signal](https://github.com/harlock974/time-signal) A multiband time signal radio transmitter for Raspberry Pi.
 - [Hackaday WWVB Repeater](https://hackaday.com/2025/08/07/a-repeater-for-wwvb/): [github.com/emmby/WatchTower](https://github.com/emmby/WatchTower)
 - [Hacking Time: Spoofing Atomic Clocks with Audio Harmonics](https://josephhall.org/blog/texture-of-time-wwvb/)
+- [WWV and WWVH Digital Time Code and Broadcast Format](https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code)
+- [NIST Special Publication 432 Time and Frequency Services](https://tf.nist.gov/general/pdf/1383.pdf)
