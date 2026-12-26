@@ -1,5 +1,7 @@
 ---
 layout: page
+title: Tiny Tapeout Projects
+description: "Tiny Tapeout ASIC design projects, hardware bring-up, testing, and true random number generator experiments."
 sidebar: false
 sitemap: false
 last_modified_at: 2026-04-24T11:00:00-08:00
