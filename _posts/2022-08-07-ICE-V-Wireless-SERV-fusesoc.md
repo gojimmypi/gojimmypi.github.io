@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "SERV and FuseSoC for the ICE-V Wireless FPGA"
-description: "Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA development board with the Award Winning SERV RISC-V Core. ![ICEV-Wireless.png](../images/ICEV-W"
+description: "Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA development board with the Award Winning SERV RISC-V Core
 date: '2022-08-07'
 author: gojimmypi
 tags:
@@ -15,7 +15,7 @@ tags:
 Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA 
 development board with the Award Winning SERV RISC-V Core.
 
-![ICEV-Wireless.png](../images/ICEV-Wireless/ICEV-Wireless.png)
+![ICEV-Wireless](../images/ICEV-Wireless/ICEV-Wireless.jpg)
 
 What's a SERV Core? It's an Award Winning tiny RISC-V soft CPU on an FPGA that was designed by Olaf Kindgren.
 See [github.com/olofk/serv](https://github.com/olofk/serv) for more info.

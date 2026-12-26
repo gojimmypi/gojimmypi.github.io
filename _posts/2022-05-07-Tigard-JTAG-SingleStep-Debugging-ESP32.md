@@ -16,7 +16,7 @@ Here are some notes on single-step JTAG debugging the Espressif ESP32 using the
 [Tigard from Crowd Supply](https://www.crowdsupply.com/securinghw/tigard) in Visual Studio
 with the [Sysprogs VisualGDB](https://visualgdb.com/) extension.
 
-![Tigard](../images/Tigard.png)
+![Tigard](../images/Tigard.jpg)
 
 The Tigard will be used to aid in the development of the
 [ESP32 SSH to UART](https://github.com/gojimmypi/wolfssh/tree/ESP32_Development/examples/ESP32-SSH-Server) project
@@ -36,7 +36,7 @@ GND -> GND
 
 An adapter can be useful for quick-connect:
 
-![JTAG_adapter-Tigard.png](../images/JTAG_adapter-Tigard.png)
+![JTAG_adapter-Tigard](../images/JTAG_adapter-Tigard.png)
 
 To get started, the config is needed from the [tigard-tools](https://github.com/tigard-tools/tigard#jtag-debug-on-jtag-or-cortex-header).
 Paste this text into the `interface\tigard.cfg` file:

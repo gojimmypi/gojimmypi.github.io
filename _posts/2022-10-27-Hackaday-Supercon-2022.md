@@ -39,7 +39,7 @@ ESP32-WROOM-32 dev boards to give away.
 As much as I would have liked, I didn't have a personal budget for _everyone_ at Supercon... but for the people I meet, 
 and for some people that have been inspirational and helpful on twitter, I have some giveaways, too.
 
-![Supercon_Giveaway_Packet_Preview.png](../images/HackadaySupercon2022/Supercon_Giveaway_Packet_Preview.png)
+![Supercon_Giveaway_Packet_Preview.jpg](../images/HackadaySupercon2022/Supercon_Giveaway_Packet_Preview.jpg)
 
 I thought some things that would be a good companion to this year's badge would be some ESP32 dev boards to go along with
 my challenge! So in some of the envelops there will be an ESP32-WROOM32 dev board, that should work perfectly
