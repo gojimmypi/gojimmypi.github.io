@@ -7,7 +7,7 @@ last_modified_at: 2025-12-25T09:11:00-08:00
 <head>
     <!-- /_layouts/index.html page.layout = {{ page.layout }} -->
     <meta charset="UTF-8" />
-    <link rel="stylesheet" id="switch-style" href="{{ '/css/grid.css' | relative_url }}?v={% if site.github.build_revision %}{{ site.github.build_revision }}{% else %}{{ site.time | date: '%s' }}{% endif %}">
+    <link rel="stylesheet" id="switch-style" href="{{ '/css/grid.css' | relative_url }}{% if site.data.css_versions.grid %}?v={{ site.data.css_versions.grid }}{% endif %}">
 
     {% include head.html %}
 </head>

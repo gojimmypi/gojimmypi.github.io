@@ -148,6 +148,14 @@ bundle exec jekyll clean --destination "$SITE_DIR"
 echo "bundle exec jekyll build --trace --destination $SITE_DIR"
 bundle exec jekyll build --trace --destination "$SITE_DIR"
 
+# Hash the actual compiled CSS, not the build time or source timestamps.
+# Rebuild before copying tag pages if the tracked version data changed.
+css_version_status=$(python3 scripts/update_css_versions.py "$SITE_DIR")
+if [ "$css_version_status" = "updated" ]; then
+    echo "CSS versions changed; rebuilding with updated cache keys"
+    bundle exec jekyll build --trace --destination "$SITE_DIR"
+fi
+
 echo "Confirming none of the site top-level directories conflict with repo names"
 
 conflicts="$(
