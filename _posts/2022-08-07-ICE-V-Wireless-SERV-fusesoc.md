@@ -52,8 +52,8 @@ is essential for Windows users. After all these years, Microsoft still hasn't fi
 getting a device working, a reboot later (typically after a Windows update) and Zadig will likely be needed again to assign
 the proper drivers.
 
-See my prior blogs such as [iCE40 FPGA Programming with WSL](./2020-12-20-ice40-fpga-programming-with-wsl-and.html)
-and [Programming FPGA Devices from WSL](./2020-06-06-programming-fpga-devices-from-wsl.html). 
+See my prior blogs such as [iCE40 FPGA Programming with WSL](/ice40-fpga-programming-with-wsl-and/)
+and [Programming FPGA Devices from WSL](/programming-fpga-devices-from-wsl/). 
 
 In the case of the ICE-V Wireless, here's what my driver list looks like:
 

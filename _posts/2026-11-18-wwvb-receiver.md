@@ -170,7 +170,7 @@ of valuable information there. It is specific to the European DCF77 at 77.5 kHz 
 ## Resources, Inspiration, Credits, and Other Links
 
 - [The Software of the CME6005](http://www.c-max-time.com/tech/software6005.php), a [PDF saved here](../docs/Technology-The-Software-of-the-CME6005.pdf)
-- [Jean-Francois Mainguet's DCF77 (German 77.5 kHz) receiver module investigation](https://science.mainguet.org/tech/dcf77/dcf77_03.htm), a [PDF saved here](DCF77-combined-translated-Jean-Francois-Mainguet.pdf).
+- [Jean-Francois Mainguet's DCF77 (German 77.5 kHz) receiver module investigation](https://science.mainguet.org/tech/dcf77/dcf77_03.htm), a [PDF saved here](/docs/DCF77-combined-translated-Jean-Francois-Mainguet.pdf).
 - [F6HCC DCF77 (German 77.5 kHz) Decoder](http://f6hcc.free.fr/dcf77.htm), a [PDF saved here](../docs/F6HCC-DCF77-receiver.pdf) with awesome information.
 - [github.com/hzeller/txtempus](https://github.com/hzeller/txtempus) Radio time station transmitter using the Raspberry Pi and Nvidia Jetson. ([discussion](https://github.com/hzeller/txtempus/issues/8))
 - [github.com/harlock974/time-signal](https://github.com/harlock974/time-signal) A multiband time signal radio transmitter for Raspberry Pi.
