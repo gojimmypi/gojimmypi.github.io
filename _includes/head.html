@@ -239,7 +239,7 @@ Always emit absolute URLs.
     {%- assign resolved_image = site.image -%}
 {%- endif -%}
 
-{%- capture archive_description -%}{%- include seo_description.html -%}{%- endcapture -%}
+{%- include seo_description.html -%}
 {%- capture seo_markup -%}{%- seo title=false -%}{%- endcapture -%}
 {%- comment -%}
 Replace only the plugin's site-default description, never custom descriptions
