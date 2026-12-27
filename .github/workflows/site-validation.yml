@@ -77,5 +77,7 @@ jobs:
         env:
           JEKYLL_ENV: production
         run: |
-          bundle exec jekyll build --safe --destination "$RUNNER_TEMP/jekyll-safe-check"
+          # Plain Jekyll safe mode needs the GitHub Pages plugin allowlist.
+          printf '%s\n' 'whitelist: [jekyll-paginate, jekyll-sitemap, jekyll-feed, jekyll-seo-tag, jekyll-redirect-from, jekyll-github-metadata]' > "$RUNNER_TEMP/pages-safe.yml"
+          bundle exec jekyll build --safe --config "_config.yml,$RUNNER_TEMP/pages-safe.yml" --destination "$RUNNER_TEMP/jekyll-safe-check"
           python3 scripts/check_sitemap.py "$RUNNER_TEMP/jekyll-safe-check" --staging
