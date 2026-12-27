@@ -4,7 +4,7 @@ sitemap: false
 ---
 {% capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
 {% if indexing_policy != 'allow' -%}
-{% if site.github.repository_nwo == 'gojimmypi-test/gojimmypi-test.github.io' -%}
+{% if site.github.repository_nwo == 'gojimmypi-test/gojimmypi-test.github.io' or site.url == 'https://gojimmypi-test.github.io' -%}
 User-agent: AhrefsSiteAudit
 Allow: /
 
