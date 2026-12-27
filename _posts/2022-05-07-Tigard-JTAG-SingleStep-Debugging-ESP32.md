@@ -214,3 +214,4 @@ And voila! Single-step debugging the Espressif ESP32 in Visual Studio:
 ![Tigard-JTAG-Debugging-ESP32.png](../images/Tigard-JTAG-Debugging-ESP32.png)
 
 
+See also [JTAG Debugging for ESP32](https://gojimmypi.github.io/jtag-debugging-for-esp32/)

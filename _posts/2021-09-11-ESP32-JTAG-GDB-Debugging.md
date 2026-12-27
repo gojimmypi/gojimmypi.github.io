@@ -646,6 +646,8 @@ C:\Users\gojimmypi\.espressif\tools\openocd-esp32\v0.10.0-esp32-20210401\openocd
 
 See also:
 
+[JTAG Debugging for ESP32](https://gojimmypi.github.io/jtag-debugging-for-esp32/)
+
 OpenOCD
 - [openocd.org GDB and OpenOCD](https://openocd.org/doc/html/GDB-and-OpenOCD.html)
 
