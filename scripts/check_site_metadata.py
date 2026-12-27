@@ -180,8 +180,10 @@ def main():
                 policy_findings.append(f"{path}: incorrect GitHub source link {source}")
         if path in expected_archives:
             visited_archives.add(path)
-            if meta.canonical != [(HOST if static_archive and args.staging else host) + public] or public not in sitemap:
-                errors.append(f"{path}: archive canonical/sitemap mismatch")
+            if meta.canonical != [(HOST if static_archive and args.staging else host) + public]:
+                errors.append(f"{path}: archive canonical mismatch")
+            if (public in sitemap) != (not args.staging):
+                errors.append(f"{path}: archive sitemap membership mismatch")
             if not meta.document:
                 errors.append(f"{path}: archive missing HTML document")
             if meta.noindex != args.staging:
