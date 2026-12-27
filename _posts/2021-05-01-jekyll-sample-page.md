@@ -17,7 +17,7 @@ this is some test page content
 {% include test_include.html %}
 ```
 
-This will deploy to the [../testpage2/](../testpage2/) directory, and NOT `testpage2.html` as one might expect.
+This will deploy to the `../testpage2/` directory, and NOT `testpage2.html` as one might expect.
 
 Note the layout called `test_layout`: this is found in the [_layouts](https://github.com/gojimmypi/gridster-jekyll-theme/tree/gh-pages/_layouts) directory
 and is called [test_layout.html](https://github.com/gojimmypi/gridster-jekyll-theme/blob/gh-pages/_layouts/test_layout.html)
