@@ -80,7 +80,7 @@ def main():
     if home.canonical != [host + "/"]:
         errors.append("Homepage canonical mismatch")
     if args.staging:
-        if robots.splitlines()[:2] != ["User-agent: *", "Disallow: /"] or "Sitemap:" in robots or not home.noindex:
+        if "User-agent: *\nDisallow: /" not in robots or "User-agent: AhrefsSiteAudit\nAllow: /" not in robots or "Sitemap:" in robots or not home.noindex:
             errors.append("Staging indexing protection missing")
     elif ("Sitemap: " + host + "/sitemap.xml" not in robots or home.noindex
           or "Disallow: /" in robots or "Allow: /" not in robots):

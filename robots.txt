@@ -3,10 +3,14 @@ layout: null
 sitemap: false
 ---
 {% capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
-User-agent: *
 {% if indexing_policy != 'allow' -%}
+User-agent: AhrefsSiteAudit
+Allow: /
+
+User-agent: *
 Disallow: /
 {% else -%}
+User-agent: *
 Allow: /
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
