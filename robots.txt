@@ -1,4 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+{% capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
 User-agent: *
+{% if indexing_policy != 'allow' -%}
+Disallow: /
+{% else -%}
 Allow: /
 
-Sitemap: https://gojimmypi.github.io/sitemap.xml
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{% endif -%}

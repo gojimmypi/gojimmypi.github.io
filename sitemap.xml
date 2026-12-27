@@ -1,0 +1,64 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- comment -%}
+  Jekyll renders this template instead of the plugin's default sitemap.
+  Static files have checkout timestamps, not reliable content dates.
+  Keep the canonical production URLs in staging for comparison; staging
+  robots.txt must not advertise this sitemap.
+  {%- endcomment -%}
+  {%- assign excluded = '/search/|/somepage/|/js/|/archive/README/|/images/wolfssl/README/|/tag/README/|/docs/indextest.html|/google2135ab0ce8568db2.html|/hazard3-doom/' | split: '|' -%}
+  {%- assign seen = '' | split: ',' -%}
+  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
+  {%- assign seen = seen | push: '/' -%}
+  {%- for collection in site.collections -%}
+    {%- if collection.output != false -%}
+      {%- for doc in collection.docs -%}
+        {%- assign path = doc.url | replace: '/index.html', '/' -%}
+        {%- unless doc.sitemap == false or doc.redirect_to or doc.noindex or seen contains path or excluded contains path -%}
+          <url>
+            <loc>{{ path | absolute_url | xml_escape }}</loc>
+            {%- if doc.last_modified_at or doc.date -%}
+              <lastmod>{{ doc.last_modified_at | default: doc.date | date_to_xmlschema }}</lastmod>
+            {%- endif -%}
+          </url>
+          {%- assign seen = seen | push: path -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for item in site.html_pages -%}
+    {%- assign path = item.url | replace: '/index.html', '/' -%}
+    {%- assign section = path | split: '/' | slice: 1 | first -%}
+    {%- unless item.sitemap == false or item.redirect_to or item.noindex or path == '/404.html' or section == 'page' or excluded contains path or seen contains path -%}
+      <url>
+        <loc>{{ path | absolute_url | xml_escape }}</loc>
+        {%- if item.last_modified_at and section != 'tag' and section != 'category' -%}
+          <lastmod>{{ item.last_modified_at | date_to_xmlschema }}</lastmod>
+        {%- endif -%}
+      </url>
+      {%- assign seen = seen | push: path -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for file in site.static_files -%}
+    {%- assign path = file.path | replace: '/index.html', '/' -%}
+    {%- assign section = path | split: '/' | slice: 1 | first -%}
+    {%- assign eligible = false -%}
+    {%- if file.extname == '.pdf' -%}
+      {%- assign eligible = true -%}
+    {%- elsif file.name == 'index.html' -%}
+      {%- if section == 'tag' or section == 'category' -%}
+        {%- assign eligible = true -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if eligible -%}
+      {%- unless file.sitemap == false or excluded contains path or seen contains path -%}
+        <url><loc>{{ path | absolute_url | xml_escape }}</loc></url>
+        {%- assign seen = seen | push: path -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+</urlset>

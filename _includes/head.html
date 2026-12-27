@@ -1,4 +1,5 @@
-{% if site.baseurl == "/gridster-jekyll-theme" %}
+{%- capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
+{% if indexing_policy != 'allow' %}
 <meta name="robots" content="noindex, nofollow">
 {% endif %}
 
