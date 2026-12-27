@@ -1,4 +1,12 @@
+---
+layout: null
+sitemap: false
+---
 User-agent: *
+{% if site.staging_noindex -%}
+Disallow: /
+{% else -%}
 Allow: /
 
-Sitemap: https://gojimmypi.github.io/sitemap.xml
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{% endif -%}
