@@ -7,8 +7,8 @@ sitemap: false
   {%- comment -%}
   Jekyll renders this template instead of the plugin's default sitemap.
   Static files have checkout timestamps, not reliable content dates.
-  Keep the canonical production URLs in staging for comparison; staging
-  robots.txt must not advertise this sitemap.
+  Use the current repository URL; staging robots.txt must not advertise
+  this sitemap.
   {%- endcomment -%}
   {%- assign excluded = '/search/|/somepage/|/js/|/archive/README/|/images/wolfssl/README/|/tag/README/|/docs/indextest.html|/google2135ab0ce8568db2.html|/hazard3-doom/' | split: '|' -%}
   {%- assign seen = '' | split: ',' -%}

@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     root = args.site
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    host = "https://gojimmypi.github.io"
+    host = "https://gojimmypi-test.github.io" if args.staging else "https://gojimmypi.github.io"
     xml = ET.parse(root / "sitemap.xml").getroot()
     errors = []
     paths = set()
@@ -67,7 +67,13 @@ def main():
             meta = Metadata()
             meta.feed(target.read_text(encoding="utf-8", errors="replace"))
             if meta.canonical and meta.canonical != [loc]:
-                errors.append("Canonical mismatch: " + path + " " + str(meta.canonical))
+                source = Path(path.lstrip("/")) / "index.html" if path.endswith("/") else Path(path.lstrip("/"))
+                if (args.staging and path.startswith(("/tag/", "/category/"))
+                        and source.is_file() and source.read_bytes() == target.read_bytes()
+                        and meta.canonical == ["https://gojimmypi.github.io" + path]):
+                    print("NOTE: locally generated archive retains production canonical:", path)
+                else:
+                    errors.append("Canonical mismatch: " + path + " " + str(meta.canonical))
             if not args.staging and meta.noindex:
                 errors.append("Noindex URL: " + path)
     for required in ("/", "/Tiny-Tapeout-Bring-Up-TRNG-Explorer/", "/tag/arduino/",
