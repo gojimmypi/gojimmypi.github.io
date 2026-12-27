@@ -85,7 +85,14 @@ jobs:
           JEKYLL_ENV: production
           PAGES_REPO_NWO: gojimmypi-test/gojimmypi-test.github.io
         run: |
-          bundle exec github-pages build --config _config.yml,_config_staging.yml --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-staging"
+          # github-pages build does not accept --config. Temporarily supply
+          # the staging URL in the CI checkout and restore the original.
+          cp _config.yml "$RUNNER_TEMP/config-original.yml"
+          trap 'cp "$RUNNER_TEMP/config-original.yml" _config.yml' EXIT
+          ruby -ryaml -e 'p = "_config.yml"; c = YAML.load_file(p); c.merge!(YAML.load_file("_config_staging.yml")); File.write(p, YAML.dump(c))'
+          bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-staging"
+          cp "$RUNNER_TEMP/config-original.yml" _config.yml
+          trap - EXIT
           python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-staging" --staging
           python3 scripts/check_site_metadata.py "$RUNNER_TEMP/pages-staging" --staging --fixtures
 
