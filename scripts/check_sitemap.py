@@ -80,10 +80,18 @@ def main():
     if home.canonical != [host + "/"]:
         errors.append("Homepage canonical mismatch")
     if args.staging:
-        if "Disallow: /" not in robots or "Sitemap:" in robots or not home.noindex:
+        if robots.splitlines()[:2] != ["User-agent: *", "Disallow: /"] or "Sitemap:" in robots or not home.noindex:
             errors.append("Staging indexing protection missing")
-    elif "Sitemap: " + host + "/sitemap.xml" not in robots or home.noindex:
+    elif ("Sitemap: " + host + "/sitemap.xml" not in robots or home.noindex
+          or "Disallow: /" in robots or "Allow: /" not in robots):
         errors.append("Production indexing configuration incorrect")
+    # Static tag/category archives are checked-in HTML and do not run Liquid.
+    # Check representative generated article and search pages alongside home.
+    for path in ("/Tiny-Tapeout-Bring-Up-TRNG-Explorer/", "/search/"):
+        meta = Metadata()
+        meta.feed((root / path.lstrip("/") / "index.html").read_text(encoding="utf-8"))
+        if meta.noindex != args.staging:
+            errors.append("Incorrect indexing policy: " + path)
     for error in errors:
         print("FAIL:", error)
     print(f"Checked {len(paths)} sitemap URLs; {len(errors)} errors")

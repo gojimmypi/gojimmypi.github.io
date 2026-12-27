@@ -2,8 +2,9 @@
 layout: null
 sitemap: false
 ---
+{% capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
 User-agent: *
-{% if site.staging_noindex -%}
+{% if indexing_policy != 'allow' -%}
 Disallow: /
 {% else -%}
 Allow: /

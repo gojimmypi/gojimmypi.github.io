@@ -62,9 +62,13 @@ jobs:
 
             echo "OK: No underscores found in $DIR"
 
+      - name: Test shared indexing policy
+        run: bundle exec ruby scripts/test-indexing-policy.rb
+
       - name: Build site for link validation
         env:
           JEKYLL_ENV: production
+          PAGES_REPO_NWO: gojimmypi-test/gojimmypi-test.github.io
         run: bundle exec jekyll build --destination "$RUNNER_TEMP/jekyll-link-check"
 
       - name: Check generated internal links
@@ -73,11 +77,19 @@ jobs:
       - name: Check production-shaped staging sitemap
         run: python3 scripts/check_sitemap.py "$RUNNER_TEMP/jekyll-link-check" --staging
 
-      - name: Check GitHub Pages safe-mode sitemap
+      - name: Build and validate actual GitHub Pages staging policy
         env:
           JEKYLL_ENV: production
+          PAGES_REPO_NWO: gojimmypi-test/gojimmypi-test.github.io
         run: |
-          # Plain Jekyll safe mode needs the GitHub Pages plugin allowlist.
-          printf '%s\n' 'whitelist: [jekyll-paginate, jekyll-sitemap, jekyll-feed, jekyll-seo-tag, jekyll-redirect-from, jekyll-github-metadata]' > "$RUNNER_TEMP/pages-safe.yml"
-          bundle exec jekyll build --safe --config "_config.yml,$RUNNER_TEMP/pages-safe.yml" --destination "$RUNNER_TEMP/jekyll-safe-check"
-          python3 scripts/check_sitemap.py "$RUNNER_TEMP/jekyll-safe-check" --staging
+          bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-staging"
+          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-staging" --staging
+
+      - name: Build and validate actual GitHub Pages production policy
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: gojimmypi/gojimmypi.github.io
+        run: |
+          # Simulated identity only. Build local checkout; never deploy.
+          bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-production"
+          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-production"
