@@ -21,3 +21,13 @@ does not guarantee that a URL is absent from search results, and a
 blocked crawler may not see noindex. These checks cannot guarantee
 search-engine removal or verify HTTP headers, PDF indexing, or the
 currently deployed site. No production configuration override is needed.
+
+## Publishing environments
+
+Production retains the default _config.yml and existing branch-based Pages
+publishing. The staging-only Pages workflow is guarded by exact repository
+and develop branch checks on both jobs. To activate it after review, select
+GitHub Actions as the Pages source in the test repository only. Do not change
+production Pages settings. Staging validation runs before artifact upload.
+Locally generated static archives retain their existing metadata; the staging
+audit reports those limitations separately. No archive regeneration is done.
