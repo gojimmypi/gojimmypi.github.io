@@ -21,3 +21,13 @@ does not guarantee that a URL is absent from search results, and a
 blocked crawler may not see noindex. These checks cannot guarantee
 search-engine removal or verify HTTP headers, PDF indexing, or the
 currently deployed site. No production configuration override is needed.
+
+## Publishing environments
+
+Both repositories retain their existing branch-based GitHub Pages publishing.
+The staging URL override is used for the local Jekyll link check only.
+The GitHub Pages validation build uses the shared configuration and
+repository-aware Liquid metadata and sitemap origins. Do not change Pages
+settings or deploy from CI. Plugin-owned feed and redirect output may still
+use the configured production URL; static archives are unchanged.
+Locally generated static archives retain their existing metadata.

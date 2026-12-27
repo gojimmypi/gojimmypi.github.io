@@ -6,10 +6,11 @@ sitemap: false
 
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
+    {%- capture public_origin -%}{%- include public_origin.html -%}{%- endcapture -%}
     {% include indexing_meta.html %}
     <meta charset="utf-8" />
     <title>gojimmypi docs</title>
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url | replace: site.url, public_origin }}">
     <!-- link to main stylesheet -->
     <link rel="stylesheet" type="text/css" href="/css/main.css">
 

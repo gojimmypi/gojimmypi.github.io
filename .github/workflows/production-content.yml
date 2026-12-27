@@ -1,0 +1,26 @@
+name: Validate production content
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  production-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.1"
+          bundler-cache: true
+      - name: Build production identity without deploying
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: gojimmypi/gojimmypi.github.io
+        run: bundle exec github-pages build --destination "$RUNNER_TEMP/production-content"
+      - name: Scan all published files
+        run: python3 scripts/check_production_content.py "$RUNNER_TEMP/production-content"
+      - name: Validate production metadata
+        run: |
+          python3 scripts/check_sitemap.py "$RUNNER_TEMP/production-content"
+          python3 scripts/check_site_metadata.py "$RUNNER_TEMP/production-content"

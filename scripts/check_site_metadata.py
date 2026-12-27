@@ -114,6 +114,7 @@ def main():
         return 0
     if args.site is None or not (args.site / "index.html").is_file():
         parser.error("Build the site first")
+    host = "https://gojimmypi-test.github.io" if args.staging else HOST
     errors = []
     notes = []
     root = args.site
@@ -152,10 +153,10 @@ def main():
             errors.append(f"{path}: duplicate canonicals {meta.canonical}")
         for address in meta.canonical + meta.meta.get("og:url", []):
             url = urlsplit(address)
-            if url.hostname in ("localhost", "127.0.0.1", "::1", "gojimmypi-test.github.io"):
+            if url.hostname in ("localhost", "127.0.0.1", "::1"):
                 errors.append(f"{path}: incorrect metadata origin {address}")
-            if not meta.redirect and not address.startswith(HOST + "/"):
-                errors.append(f"{path}: non-production canonical/OG URL {address}")
+            if not meta.redirect and not address.startswith(host + "/"):
+                (notes if static_archive and args.staging and address.startswith(HOST + "/") else errors).append(f"{path}: incorrect canonical/OG URL {address}")
         if meta.document and not meta.redirect:
             if meta.noindex != args.staging:
                 policy_findings.append(f"{path}: incorrect robots noindex policy")
@@ -179,7 +180,7 @@ def main():
                 policy_findings.append(f"{path}: incorrect GitHub source link {source}")
         if path in expected_archives:
             visited_archives.add(path)
-            if meta.canonical != [HOST + public] or public not in sitemap:
+            if meta.canonical != [(HOST if static_archive and args.staging else host) + public] or public not in sitemap:
                 errors.append(f"{path}: archive canonical/sitemap mismatch")
             if not meta.document:
                 errors.append(f"{path}: archive missing HTML document")
@@ -200,7 +201,7 @@ def main():
                 fixture_seen.add(name)
                 expected, _ = FIXTURES[name]
                 check_description(path, expected, meta, json_items, errors)
-                if meta.canonical != [HOST + public] or public in sitemap:
+                if meta.canonical != [host + public] or public in sitemap:
                     errors.append(f"{path}: incorrect fixture canonical/sitemap")
                 if meta.source.count(prefix + "seo-ci/" + name + ".html") < 2:
                     errors.append(f"{path}: both source-link includes must work")
