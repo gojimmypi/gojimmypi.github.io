@@ -174,6 +174,12 @@ if [ -n "$conflicts" ]; then
 fi
 
 echo ""
+echo "Fix for category pages: manually copy from $SITE_DIR/category/* to ./category/  (using previously generated files!)"
+
+mkdir -p ./category
+cp --recursive "$SITE_DIR"/category/* ./category
+
+echo ""
 echo "Fix for tag pages: manually copy from $SITE_DIR/tag/* to ./tag/  (using previously generated files!)"
 
 echo "Copy in $(pwd) from $SITE_DIR/tag/ to ./tag/"
@@ -213,8 +219,8 @@ echo "Here we go! TAG_DIR=$TAG_DIR, "
 
 python3 -m json.tool "$SITE_DIR/search.json" >/dev/null && echo "OK: valid JSON"
 
-echo "Ensure all tag files use LF line endings"
-dos2unix tag/**/*.html > /dev/null 2>&1
+echo "Ensure all tag and category files use LF line endings"
+dos2unix tag/**/*.html category/**/*.html > /dev/null 2>&1
 
 echo "running: bundle exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination $SITE_DIR"
 bundle                exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination "$SITE_DIR"
