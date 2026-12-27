@@ -50,8 +50,11 @@ class Metadata(HTMLParser):
         if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonical.append(attrs.get("href") or "")
         if tag == "meta":
-            key = (attrs.get("name") or attrs.get("property") or "").lower()
-            self.meta.setdefault(key, []).append(attrs.get("content") or "")
+            # jekyll-seo-tag uses one element for both description namespaces:
+            # name="twitter:description" property="og:description".
+            # Each attribute must be indexed independently.
+            for key in {attrs.get("name"), attrs.get("property")} - {None, ""}:
+                self.meta.setdefault(key.lower(), []).append(attrs.get("content") or "")
             if (attrs.get("http-equiv") or "").lower() == "refresh":
                 self.redirect = True
         if tag == "script" and attrs.get("type") == "application/ld+json":
