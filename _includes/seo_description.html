@@ -1,0 +1,47 @@
+{%- comment -%}
+Generate descriptions for pages that otherwise inherit the site default.
+Keep explicit descriptions and article excerpts under jekyll-seo-tag control.
+{%- endcomment -%}
+{%- assign archive_description = '' -%}
+{%- assign seo_path = page.url | default: '' -%}
+{%- assign seo_parts = seo_path | split: '/' -%}
+{%- assign seo_section = seo_parts[1] -%}
+{%- assign seo_slug = seo_parts[2] -%}
+{%- if page.type == 'tag' or seo_section == 'tag' -%}
+    {%- assign seo_topic = page.tag | default: page.title | default: seo_slug | strip_html | normalize_whitespace -%}
+    {%- capture archive_description -%}Browse gojimmypi engineering articles tagged {{ seo_topic }}, including project notes, technical references and practical experiments.{%- endcapture -%}
+{%- elsif page.type == 'category' or seo_section == 'category' -%}
+    {%- assign seo_topic = page.category | default: page.title | default: seo_slug | strip_html | normalize_whitespace -%}
+    {%- capture archive_description -%}Explore articles in the {{ seo_topic }} category on gojimmypi, with project documentation, technical notes and development updates.{%- endcapture -%}
+{%- elsif seo_section == 'page' and seo_slug != blank -%}
+    {%- assign seo_first = paginator.posts.first.title | default: '' | strip_html | normalize_whitespace | truncate: 65 -%}
+    {%- capture archive_description -%}Page {{ seo_slug }} of the gojimmypi engineering blog, featuring earlier hardware and software projects{% if seo_first != '' %}, starting with {{ seo_first }}{% endif %}.{%- endcapture -%}
+{%- elsif seo_section == 'archive' and seo_slug != blank -%}
+    {%- capture archive_description -%}Browse the {{ seo_slug }} archive of gojimmypi engineering articles, with hardware projects, software experiments and technical troubleshooting notes.{%- endcapture -%}
+{%- else -%}
+    {%- case seo_path -%}
+        {%- when '/' -%}
+            {%- assign archive_description = 'Hands-on engineering notes on FPGA development, embedded systems, ESP32, Arduino, wolfSSL, open-source hardware and practical debugging projects.' -%}
+        {%- when '/archive/' -%}
+            {%- assign archive_description = 'Browse the chronological archive of gojimmypi engineering articles by year, from early hardware experiments to recent open-source projects.' -%}
+        {%- when '/search/' -%}
+            {%- assign archive_description = 'Search the gojimmypi engineering blog for technical articles, hardware projects, software tutorials and troubleshooting references.' -%}
+        {%- when '/privacy/' -%}
+            {%- assign archive_description = 'Read the gojimmypi website privacy information, including its approach to tracking, personal information and open-source website content.' -%}
+        {%- when '/about/' -%}
+            {%- assign archive_description = 'Learn about gojimmypi and the engineering blog, which shares personal technical notes, hardware experiments and open-source projects.' -%}
+        {%- when '/categories/' -%}
+            {%- assign archive_description = 'Browse gojimmypi articles by category to find project documentation, Jekyll website development notes and technical updates.' -%}
+        {%- when '/contact/' -%}
+            {%- assign archive_description = 'Find contact information for gojimmypi and ways to connect about engineering articles, technical projects and open-source work.' -%}
+        {%- when '/tools/' -%}
+            {%- assign archive_description = 'Explore web tools and utilities available on gojimmypi for technical work, engineering experiments and software development.' -%}
+        {%- when '/trng/' -%}
+            {%- assign archive_description = 'True random number generator resources and references, including gojimmypi Tiny Tapeout ASIC projects and TRNG experiments.' -%}
+    {%- endcase -%}
+    {%- if seo_section == 'author' -%}
+        {%- assign seo_author = page.author | default: page.title | default: seo_slug | strip_html | normalize_whitespace -%}
+        {%- capture archive_description -%}Browse engineering articles by {{ seo_author }}, including technical notes, hardware experiments and open-source development projects.{%- endcapture -%}
+    {%- endif -%}
+{%- endif -%}
+{%- assign archive_description = archive_description | strip_html | normalize_whitespace | truncate: 160 -%}

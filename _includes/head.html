@@ -241,7 +241,30 @@ Always emit absolute URLs.
     {%- assign resolved_image = site.image -%}
 {%- endif -%}
 
-{%- seo title=false -%}
+{%- include seo_description.html -%}
+{%- capture seo_markup -%}{%- seo title=false -%}{%- endcapture -%}
+{%- comment -%}
+Replace only the plugin's site-default description, never custom descriptions
+or excerpts. Keep HTML attributes and JSON-LD escaped independently.
+{%- endcomment -%}
+{%- assign seo_default = site.description | default: '' | strip_html | normalize_whitespace -%}
+{%- assign seo_explicit = page.description | default: '' | strip_html | normalize_whitespace -%}
+{%- if archive_description != '' and seo_default != '' and seo_explicit == '' -%}
+    {%- assign seo_old_html = seo_default | escape -%}
+    {%- assign seo_new_html = archive_description | escape -%}
+    {%- capture seo_old_attr -%}content="{{ seo_old_html }}"{%- endcapture -%}
+    {%- capture seo_new_attr -%}content="{{ seo_new_html }}"{%- endcapture -%}
+    {%- capture seo_old_meta -%}name="description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_meta -%}name="description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_og -%}property="og:description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_og -%}property="og:description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_twitter -%}name="twitter:description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_twitter -%}name="twitter:description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_json -%}"description":{{ seo_default | jsonify }}{%- endcapture -%}
+    {%- capture seo_new_json -%}"description":{{ archive_description | jsonify }}{%- endcapture -%}
+    {%- assign seo_markup = seo_markup | replace: seo_old_meta, seo_new_meta | replace: seo_old_og, seo_new_og | replace: seo_old_twitter, seo_new_twitter | replace: seo_old_json, seo_new_json -%}
+{%- endif -%}
+{{ seo_markup }}
 
 {%- if resolved_image != "" -%}
 <meta property="og:image" content="{{ resolved_image | absolute_url }}">
