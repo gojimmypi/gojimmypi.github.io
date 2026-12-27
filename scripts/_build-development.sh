@@ -148,6 +148,14 @@ bundle exec jekyll clean --destination "$SITE_DIR"
 echo "bundle exec jekyll build --trace --destination $SITE_DIR"
 bundle exec jekyll build --trace --destination "$SITE_DIR"
 
+# Hash the actual compiled CSS, not the build time or source timestamps.
+# Rebuild before copying tag pages if the tracked version data changed.
+css_version_status=$(python3 scripts/update_css_versions.py "$SITE_DIR")
+if [ "$css_version_status" = "updated" ]; then
+    echo "CSS versions changed; rebuilding with updated cache keys"
+    bundle exec jekyll build --trace --destination "$SITE_DIR"
+fi
+
 echo "Confirming none of the site top-level directories conflict with repo names"
 
 conflicts="$(
@@ -164,6 +172,12 @@ if [ -n "$conflicts" ]; then
     echo "Warning: site top-level directory collides with GitHub repo name"
     echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 fi
+
+echo ""
+echo "Fix for category pages: manually copy from $SITE_DIR/category/* to ./category/  (using previously generated files!)"
+
+mkdir -p ./category
+cp --recursive "$SITE_DIR"/category/* ./category
 
 echo ""
 echo "Fix for tag pages: manually copy from $SITE_DIR/tag/* to ./tag/  (using previously generated files!)"
@@ -205,8 +219,8 @@ echo "Here we go! TAG_DIR=$TAG_DIR, "
 
 python3 -m json.tool "$SITE_DIR/search.json" >/dev/null && echo "OK: valid JSON"
 
-echo "Ensure all tag files use LF line endings"
-dos2unix tag/**/*.html > /dev/null 2>&1
+echo "Ensure all tag and category files use LF line endings"
+dos2unix tag/**/*.html category/**/*.html > /dev/null 2>&1
 
 echo "running: bundle exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination $SITE_DIR"
 bundle                exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination "$SITE_DIR"

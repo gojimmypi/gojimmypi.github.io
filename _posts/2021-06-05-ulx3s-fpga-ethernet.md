@@ -26,7 +26,7 @@ are hard coded. Still, it is an impressive proof-of-concept.
 
 Wiring is quite simple: the connectors on etiher side of the ULX3S have pins specifically arranged to allow PMOD modules to be directly connected.
 
-![../images/ULX3S_with_LAN872.png](../images/ULX3S_with_LAN872.png)
+![../images/ULX3S_with_LAN872.jpg](../images/ULX3S_with_LAN872.jpg)
 
 The header on the left side is `J1` with this pinout:
 

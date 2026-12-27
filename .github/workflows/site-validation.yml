@@ -62,6 +62,10 @@ jobs:
 
             echo "OK: No underscores found in $DIR"
 
+      - name: Build site for link validation
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --destination "$RUNNER_TEMP/jekyll-link-check"
 
-
-
+      - name: Check generated internal links
+        run: python3 scripts/check_internal_links.py "$RUNNER_TEMP/jekyll-link-check"

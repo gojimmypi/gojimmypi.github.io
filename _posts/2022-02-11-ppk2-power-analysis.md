@@ -31,7 +31,7 @@ shown on page 3 of the [UG-043 EVAL-ADuM4160EBZ User Guide](https://www.analog.c
 ![USB_isolator_downstream_power_jumper_settings.png](../images/USB_isolator_downstream_power_jumper_settings.png)
 
 
-![PPK3_power_analysis.png](../images/PPK3_power_analysis.png)
+![PPK3_power_analysis.jpg](../images/PPK3_power_analysis.jpg)
 
 If you are interested in power analysis, there's also this [Otii Arc](https://www.qoitech.com/) to consider.
 

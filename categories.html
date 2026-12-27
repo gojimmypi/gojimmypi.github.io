@@ -9,6 +9,7 @@ sitemap: false
 {%- assign category_list = site.categories | sort -%}
 {%- for category in category_list -%}
     {%- assign categoryname = category[0] -%}
+    {%- assign category_slug = categoryname | slugify -%}
     <h2>
         <a href="{{ site.category_dir | append: '/' | append: category_slug | append: '/' | relative_url }}">
             {{ categoryname }}

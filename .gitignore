@@ -365,3 +365,4 @@ vendor/
 
 # Exclude local dev config overrides
 /_config_dev.yml
+/docs/temp

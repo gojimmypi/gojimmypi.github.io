@@ -20,7 +20,7 @@ tags:
 
 It's [here](https://github.com/gojimmypi/ulx3s-elecrow-7inch-hdmi-enclosure)! The ULX3S Enclosure for the Elecrow 7inch HDMI Display is now available!
 
-![working prototype hdmi enclosure](../images/ulx3s/working_prototype_hdmi_enclosure.png)
+![working prototype hdmi enclosure](../images/ulx3s/working_prototype_hdmi_enclosure.jpg)
 
 There should be an update at [Crowd Supply for the ULX3S](https://www.crowdsupply.com/radiona/ulx3s/updates) in the near future. Preview the [announcement](https://github.com/gojimmypi/ulx3s-elecrow-7inch-hdmi-enclosure/blob/main/ANNOUNCEMENT.md).
 

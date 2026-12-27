@@ -1,5 +1,7 @@
 ---
 layout: page
+title: Tiny Tapeout Projects
+description: "Tiny Tapeout ASIC design projects, hardware bring-up, testing, and true random number generator experiments."
 sidebar: false
 sitemap: false
 last_modified_at: 2026-04-24T11:00:00-08:00
@@ -19,6 +21,7 @@ My GF26 is at:
 - GitHub: [github.com/gojimmypi/ttgf-UART-FSM-TRNG-Lab](https://github.com/gojimmypi/ttgf-UART-FSM-TRNG-Lab/)
 - Post release notes: [gojimmypi.github.io/trng](https://gojimmypi.github.io/trng/)
 - [GF-26a Datasheet](https://tinytapeout.github.io/tinytapeout-gf-26a/datasheet.pdf) page 103.
+- [Bring-Up Blog](../Tiny-Tapeout-Bring-Up-TRNG-Explorer/)
 
 My SKY26a (draft, not submitted) [PDK](https://skywater-pdk.readthedocs.io/en/main/) is 
 - [app.tinytapeout.com/projects/4338/](https://app.tinytapeout.com/projects/4338/)

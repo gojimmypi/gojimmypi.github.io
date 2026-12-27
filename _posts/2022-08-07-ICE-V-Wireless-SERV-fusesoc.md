@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "SERV and FuseSoC for the ICE-V Wireless FPGA"
-description: "Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA development board with the Award Winning SERV RISC-V Core. ![ICEV-Wireless.png](../images/ICEV-W"
+description: "Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA development board with the Award Winning SERV RISC-V Core"
 date: '2022-08-07'
 author: gojimmypi
 tags:
@@ -15,7 +15,7 @@ tags:
 Setting up the ICE-V Wireless ESP32-C3 RISC-V + iCE40 FPGA 
 development board with the Award Winning SERV RISC-V Core.
 
-![ICEV-Wireless.png](../images/ICEV-Wireless/ICEV-Wireless.png)
+![ICEV-Wireless](../images/ICEV-Wireless/ICEV-Wireless.jpg)
 
 What's a SERV Core? It's an Award Winning tiny RISC-V soft CPU on an FPGA that was designed by Olaf Kindgren.
 See [github.com/olofk/serv](https://github.com/olofk/serv) for more info.
@@ -52,8 +52,8 @@ is essential for Windows users. After all these years, Microsoft still hasn't fi
 getting a device working, a reboot later (typically after a Windows update) and Zadig will likely be needed again to assign
 the proper drivers.
 
-See my prior blogs such as [iCE40 FPGA Programming with WSL](./2020-12-20-ice40-fpga-programming-with-wsl-and.html)
-and [Programming FPGA Devices from WSL](./2020-06-06-programming-fpga-devices-from-wsl.html). 
+See my prior blogs such as [iCE40 FPGA Programming with WSL](/ice40-fpga-programming-with-wsl-and/)
+and [Programming FPGA Devices from WSL](/programming-fpga-devices-from-wsl/). 
 
 In the case of the ICE-V Wireless, here's what my driver list looks like:
 

@@ -36,7 +36,7 @@ Remove all ethernet cables from the EdgeRouter-X, otherwise some config commands
 
 <div class="separator" style="clear: both; text-align: left;">
     <a href="../images/s1199/EdgeRouter_UART.jpg" style="margin-left: 1em; margin-right: 1em;">
-        <img border="0" data-original-height="1199" data-original-width="743" height="400" src="../images/w248-h400/EdgeRouter_UART.jpg" width="248">
+        <img alt="EdgeRouter X UART connection" border="0" data-original-height="1199" data-original-width="743" height="400" src="../images/w248-h400/EdgeRouter_UART.jpg" width="248">
     </a>
 </div>
 <p></p>

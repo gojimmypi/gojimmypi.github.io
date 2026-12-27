@@ -21,11 +21,11 @@ nothing happened for the page one after that.
 
 The key to infinite scroll loading, is to have a link available to indicate where the next batch of data is located. In my case, a list of `article` elements:
 
-<img border="0" data-original-height="451" data-original-width="1255" height="144" src="../images/jscroll_pagination_elements.png">
+<img alt="jScroll pagination elements" border="0" data-original-height="451" data-original-width="1255" height="144" src="../images/jscroll_pagination_elements.png">
 
 When the next scroll event was triggered, the `.pagination` item went missing:
 
-<img border="0" data-original-height="451" data-original-width="1255" height="144" src="../images/jscroll_pagination_elements_missing_next.png">
+<img alt="jScroll pagination elements with missing next link" border="0" data-original-height="451" data-original-width="1255" height="144" src="../images/jscroll_pagination_elements_missing_next.png">
 
 There's relatively little [configuration documentation](https://github.com/pklauzinski/jscroll/blob/master/docs/configuration.md) available. 
 In other places, it appeared the code was using space-delimited strings. The configuration certainly does not. After some trial and error regarding what to use,
@@ -58,7 +58,7 @@ Note that I also added an initializer for my new [dark mode](../dark-mode/) feat
 
 
 ```
-<img src="../images/w400-h144/jscroll_pagination_elements.png">
+<img alt="jScroll pagination elements" src="../images/w400-h144/jscroll_pagination_elements.png">
 ```
 
 See [scottlogic](https://www.scottlogic.com/), specifically [Jekyll Pagination and Infinite Scroll](https://blog.scottlogic.com/2014/10/14/jekyll-pagination-and-infinite-scrolling.html)

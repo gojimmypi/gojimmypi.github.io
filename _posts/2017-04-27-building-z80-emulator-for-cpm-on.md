@@ -85,7 +85,7 @@ After that, a quick compile and upload&nbsp;via "make full"&nbsp;and voila! A wo
 
 <div class="separator" style="clear: both; text-align: left;">
 <a href="../images/s1600/CPM.PNG" imageanchor="1" style="margin-left: 1em; margin-right: 1em;">
-<img border="0" height="231" src="../images/s400/CPM.PNG" width="400"></a>
+<img alt="CP/M emulator screen" border="0" height="231" src="../images/s400/CPM.PNG" width="400"></a>
 </div>
 
 <div class="separator" style="clear: both; text-align: left;">
