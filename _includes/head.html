@@ -1,7 +1,4 @@
-{%- capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
-{% if indexing_policy != 'allow' %}
-<meta name="robots" content="noindex, nofollow">
-{% endif %}
+{% include indexing_meta.html %}
 
 {%- if site.page_debug -%}<!-- file: /_includes/head.html -->{%- endif -%}
 
@@ -242,7 +239,7 @@ Always emit absolute URLs.
     {%- assign resolved_image = site.image -%}
 {%- endif -%}
 
-{%- include seo_description.html -%}
+{%- capture archive_description -%}{%- include seo_description.html -%}{%- endcapture -%}
 {%- capture seo_markup -%}{%- seo title=false -%}{%- endcapture -%}
 {%- comment -%}
 Replace only the plugin's site-default description, never custom descriptions

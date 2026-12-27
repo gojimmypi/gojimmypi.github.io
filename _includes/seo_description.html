@@ -45,3 +45,5 @@ Keep explicit descriptions and article excerpts under jekyll-seo-tag control.
     {%- endif -%}
 {%- endif -%}
 {%- assign archive_description = archive_description | strip_html | normalize_whitespace | truncate: 160 -%}
+
+{{- archive_description -}}

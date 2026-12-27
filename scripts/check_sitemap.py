@@ -85,8 +85,8 @@ def main():
     elif ("Sitemap: " + host + "/sitemap.xml" not in robots or home.noindex
           or "Disallow: /" in robots or "Allow: /" not in robots):
         errors.append("Production indexing configuration incorrect")
-    # Static tag/category archives are checked-in HTML and do not run Liquid.
     # Check representative generated article and search pages alongside home.
+    # check_site_metadata.py also audits every output HTML and topic archive.
     for path in ("/Tiny-Tapeout-Bring-Up-TRNG-Explorer/", "/search/"):
         meta = Metadata()
         meta.feed((root / path.lstrip("/") / "index.html").read_text(encoding="utf-8"))

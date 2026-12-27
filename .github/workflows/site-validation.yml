@@ -65,6 +65,9 @@ jobs:
       - name: Test shared indexing policy
         run: bundle exec ruby scripts/test-indexing-policy.rb
 
+      - name: Prepare temporary SEO fixtures
+        run: python3 scripts/check_site_metadata.py --prepare-fixtures
+
       - name: Build site for link validation
         env:
           JEKYLL_ENV: production
@@ -84,6 +87,7 @@ jobs:
         run: |
           bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-staging"
           python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-staging" --staging
+          python3 scripts/check_site_metadata.py "$RUNNER_TEMP/pages-staging" --staging --fixtures
 
       - name: Build and validate actual GitHub Pages production policy
         env:
@@ -93,3 +97,4 @@ jobs:
           # Simulated identity only. Build local checkout; never deploy.
           bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-production"
           python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-production"
+          python3 scripts/check_site_metadata.py "$RUNNER_TEMP/pages-production" --fixtures
