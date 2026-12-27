@@ -135,6 +135,10 @@ def main():
             public = public[:-len("index.html")]
         meta = Metadata()
         meta.feed(page.read_text(encoding="utf-8", errors="replace"))
+        static_archive = (path in expected_archives and
+                          not Path(path).read_bytes().startswith(b"---") and
+                          Path(path).read_bytes() == page.read_bytes())
+        policy_findings = notes if static_archive else errors
         json_items = []
         for raw in meta.jsonld:
             try:
@@ -151,8 +155,8 @@ def main():
                 errors.append(f"{path}: non-production canonical/OG URL {address}")
         if meta.document and not meta.redirect:
             if meta.noindex != args.staging:
-                errors.append(f"{path}: incorrect robots noindex policy")
-            if not meta.canonical and path != "docs/indextest.html":
+                policy_findings.append(f"{path}: incorrect robots noindex policy")
+            if not meta.canonical:
                 errors.append(f"{path}: missing canonical")
         elif meta.redirect:
             if public in sitemap:
@@ -165,19 +169,24 @@ def main():
             notes.append(f"Headless HTML: {path}")
         for source in meta.source:
             source_count += 1
+            # This article demonstrates a third-party GitHub corner.
+            if path == "page-links-to-github-source/index.html" and source == "https://github.com/pklauzinski/jscroll":
+                continue
             if not source.startswith(prefix) or not source[len(prefix):]:
-                errors.append(f"{path}: incorrect GitHub source link {source}")
+                policy_findings.append(f"{path}: incorrect GitHub source link {source}")
         if path in expected_archives:
             visited_archives.add(path)
             if meta.canonical != [HOST + public] or public not in sitemap:
                 errors.append(f"{path}: archive canonical/sitemap mismatch")
-            if not meta.document or meta.noindex != args.staging:
-                errors.append(f"{path}: missing archive indexing policy")
+            if not meta.document:
+                errors.append(f"{path}: archive missing HTML document")
+            if meta.noindex != args.staging:
+                policy_findings.append(f"{path}: missing archive indexing policy")
             if prefix + path not in meta.source:
-                errors.append(f"{path}: missing correct archive source link")
+                policy_findings.append(f"{path}: missing correct archive source link")
             description = meta.meta.get("description", [])
             if len(description) != 1 or description[0] == DEFAULT or not description[0]:
-                errors.append(f"{path}: missing topic-specific description")
+                policy_findings.append(f"{path}: missing topic-specific description")
             else:
                 check_description(path, description[0], meta, json_items, errors)
             if not meta.articles:

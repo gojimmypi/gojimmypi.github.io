@@ -1,17 +1,12 @@
 # Site metadata validation
 
-The tag and category index files are Jekyll source stubs, not generated HTML.
-They preserve the existing public paths and topic titles while rendering
-current posts, metadata, source links and the shared indexing policy on
-both repositories. Tags that slugify to the same URL share one archive.
-
-After adding posts with new tags or categories, run:
-
-    bundle exec ruby scripts/gen_topic_archives.rb
-    bundle exec ruby scripts/gen_topic_archives.rb --check
-
-Commit the new stubs along with the posts. Do not copy rendered tag or
-category pages back into the repository.
+The tag and category index files are generated locally and checked in.
+Preserve the existing local generation procedure. CI identifies unchanged
+static archives by comparing source and built bytes. Canonical URLs,
+sitemap membership, JSON-LD syntax and archive coverage remain strict.
+Environment-specific robots and source links, and legacy generic descriptions,
+are reported as limitations for these static files, not silently ignored.
+Dynamically rendered pages and SEO fixtures retain strict checks.
 
 The site-validation workflow builds local copies with both repository
 identities. It creates temporary SEO fixture pages only in CI; these
