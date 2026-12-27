@@ -3,14 +3,17 @@ layout: null
 sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
+{%- capture indexing_policy -%}{%- include indexing_policy.html -%}{%- endcapture -%}
 {%- capture public_origin -%}{%- include public_origin.html -%}{%- endcapture -%}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {%- comment -%}
   Jekyll renders this template instead of the plugin's default sitemap.
   Static files have checkout timestamps, not reliable content dates.
-  Use the current repository URL; staging robots.txt must not advertise
-  this sitemap.
+  Only the indexing policy's production identity may emit URL entries.
+  Denied builds retain an empty XML file, not advertised in robots.txt.
+  Keeping the template also prevents the sitemap plugin from replacing it.
   {%- endcomment -%}
+  {%- if indexing_policy == 'allow' -%}
   {%- assign excluded = '/search/|/somepage/|/js/|/archive/README/|/images/wolfssl/README/|/tag/README/|/docs/indextest.html|/google2135ab0ce8568db2.html|/hazard3-doom/' | split: '|' -%}
   {%- assign seen = '' | split: ',' -%}
   <url><loc>{{ '/' | absolute_url | replace: site.url, public_origin | xml_escape }}</loc></url>
@@ -62,4 +65,5 @@ sitemap: false
       {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- endif -%}
 </urlset>

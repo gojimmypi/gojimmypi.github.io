@@ -33,6 +33,10 @@ def main():
     xml = ET.parse(root / "sitemap.xml").getroot()
     errors = []
     paths = set()
+    if xml.tag != "{" + ns["s"] + "}urlset":
+        errors.append("Incorrect sitemap root")
+    if args.staging and (len(xml) or (xml.text or "").strip()):
+        errors.append("Staging sitemap must be empty")
     exclusions = {
         "/search/", "/somepage/", "/js/", "/tag/README/",
         "/archive/README/", "/images/wolfssl/README/",
@@ -67,19 +71,14 @@ def main():
             meta = Metadata()
             meta.feed(target.read_text(encoding="utf-8", errors="replace"))
             if meta.canonical and meta.canonical != [loc]:
-                source = Path(path.lstrip("/")) / "index.html" if path.endswith("/") else Path(path.lstrip("/"))
-                if (args.staging and path.startswith(("/tag/", "/category/"))
-                        and source.is_file() and source.read_bytes() == target.read_bytes()
-                        and meta.canonical == ["https://gojimmypi.github.io" + path]):
-                    print("NOTE: locally generated archive retains production canonical:", path)
-                else:
-                    errors.append("Canonical mismatch: " + path + " " + str(meta.canonical))
-            if not args.staging and meta.noindex:
+                errors.append("Canonical mismatch: " + path + " " + str(meta.canonical))
+            if meta.noindex:
                 errors.append("Noindex URL: " + path)
-    for required in ("/", "/Tiny-Tapeout-Bring-Up-TRNG-Explorer/", "/tag/arduino/",
-                     "/category/docs/", "/docs/ULX4M-LD-v003.pdf"):
-        if required not in paths:
-            errors.append("Missing required URL: " + required)
+    if not args.staging:
+        for required in ("/", "/Tiny-Tapeout-Bring-Up-TRNG-Explorer/", "/tag/arduino/",
+                         "/category/docs/", "/docs/ULX4M-LD-v003.pdf"):
+            if required not in paths:
+                errors.append("Missing required URL: " + required)
     robots = (root / "robots.txt").read_text()
     home = Metadata()
     home.feed((root / "index.html").read_text())
