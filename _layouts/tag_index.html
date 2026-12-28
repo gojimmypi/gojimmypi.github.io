@@ -14,6 +14,15 @@ last_modified_at: 2025-12-26T09:00:00-08:00
 {%- endif -%}
 
 {%- assign tag_name = page.tag | default: page.title | default: page.slug | default: page.name -%}
+{%- if page.archive_source_slug -%}
+    {%- for topic in site.tags -%}
+        {%- assign topic_slug = topic[0] | slugify -%}
+        {%- if topic_slug == page.archive_source_slug -%}
+            {%- assign tag_name = topic[0] -%}
+            {%- break -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endif -%}
 <div class="articles">
     {%- for post in site.tags[tag_name] -%}
         {% include article_index.html %}

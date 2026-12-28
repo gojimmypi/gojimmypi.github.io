@@ -15,7 +15,7 @@ echo "Starting from $(pwd)"
 
 echo "$1"
 
-echo "Version 1.02"
+echo "Version 1.03"
 
 
 DEV_CONFIG="_config_dev.yml"
@@ -111,12 +111,12 @@ fi
 if [ "$1" == "--assume-yes" ]; then
   # we have a chicken-and-egg problem with the tag directory: it needs to get copied FROM the generated site directory, AFTER generation, but it gets copied before - so we need to wipe it out
   echo "Removing files in  $TAG_DIR ..."
-  rm -Rf -- "$TAG_DIR"
+  # Preserve existing archive sources until generation succeeds.
 
   echo "Removing files in  $SITE_DIR ..."
   rm -Rf -- "$SITE_DIR"
 else
-  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf -- "$SITE_DIR";  rm -Rf -- "$TAG_DIR";  fi
+  read -p "Delete files in $SITE_DIR? (Y/N): " confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] &&  if [ -d "$SITE_DIR" ]; then rm -Rf -- "$SITE_DIR"; fi
 fi
 
 echo ""
@@ -174,19 +174,8 @@ if [ -n "$conflicts" ]; then
 fi
 
 echo ""
-echo "Fix for category pages: manually copy from $SITE_DIR/category/* to ./category/  (using previously generated files!)"
-
-mkdir -p ./category
-cp --recursive "$SITE_DIR"/category/* ./category
-
-echo ""
-echo "Fix for tag pages: manually copy from $SITE_DIR/tag/* to ./tag/  (using previously generated files!)"
-
-echo "Copy in $(pwd) from $SITE_DIR/tag/ to ./tag/"
-mkdir -p ./tag
-cp --recursive "$SITE_DIR"/tag/* ./tag
-echo "Copy complete."
-echo ""
+echo "Generating portable Jekyll archive source pages"
+python3 scripts/generate_archive_sources.py "$SITE_DIR"
 
 TAG_DIR="./tag"
 README="./tag/README.md"
@@ -220,7 +209,7 @@ echo "Here we go! TAG_DIR=$TAG_DIR, "
 python3 -m json.tool "$SITE_DIR/search.json" >/dev/null && echo "OK: valid JSON"
 
 echo "Ensure all tag and category files use LF line endings"
-dos2unix tag/**/*.html category/**/*.html > /dev/null 2>&1
+ # Archive source generator writes LF directly.
 
 echo "running: bundle exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination $SITE_DIR"
 bundle                exec jekyll serve --config _config.yml,_config_dev.yml --profile --incremental --drafts --destination "$SITE_DIR"
