@@ -1,6 +1,4 @@
-{% if site.baseurl == "/gridster-jekyll-theme" %}
-<meta name="robots" content="noindex, nofollow">
-{% endif %}
+{% include indexing_meta.html %}
 
 {%- if site.page_debug -%}<!-- file: /_includes/head.html -->{%- endif -%}
 
@@ -241,13 +239,37 @@ Always emit absolute URLs.
     {%- assign resolved_image = site.image -%}
 {%- endif -%}
 
-{%- seo title=false -%}
+{%- include seo_description.html -%}
+{%- capture seo_markup -%}{%- seo title=false -%}{%- endcapture -%}
+{%- comment -%}
+Replace only the plugin's site-default description, never custom descriptions
+or excerpts. Keep HTML attributes and JSON-LD escaped independently.
+{%- endcomment -%}
+{%- assign seo_default = site.description | default: '' | strip_html | normalize_whitespace -%}
+{%- assign seo_explicit = page.description | default: '' | strip_html | normalize_whitespace -%}
+{%- if archive_description != '' and seo_default != '' and seo_explicit == '' -%}
+    {%- assign seo_old_html = seo_default | escape -%}
+    {%- assign seo_new_html = archive_description | escape -%}
+    {%- capture seo_old_attr -%}content="{{ seo_old_html }}"{%- endcapture -%}
+    {%- capture seo_new_attr -%}content="{{ seo_new_html }}"{%- endcapture -%}
+    {%- capture seo_old_meta -%}name="description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_meta -%}name="description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_og -%}property="og:description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_og -%}property="og:description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_twitter -%}name="twitter:description" {{ seo_old_attr }}{%- endcapture -%}
+    {%- capture seo_new_twitter -%}name="twitter:description" {{ seo_new_attr }}{%- endcapture -%}
+    {%- capture seo_old_json -%}"description":{{ seo_default | jsonify }}{%- endcapture -%}
+    {%- capture seo_new_json -%}"description":{{ archive_description | jsonify }}{%- endcapture -%}
+    {%- assign seo_markup = seo_markup | replace: seo_old_meta, seo_new_meta | replace: seo_old_og, seo_new_og | replace: seo_old_twitter, seo_new_twitter | replace: seo_old_json, seo_new_json -%}
+{%- endif -%}
+{%- capture public_origin -%}{%- include public_origin.html -%}{%- endcapture -%}
+{{ seo_markup | replace: site.url, public_origin }}
 
 {%- if resolved_image != "" -%}
-<meta property="og:image" content="{{ resolved_image | absolute_url }}">
-<meta property="og:image:secure_url" content="{{ resolved_image | absolute_url }}">
+<meta property="og:image" content="{{ resolved_image | absolute_url | replace: site.url, public_origin }}">
+<meta property="og:image:secure_url" content="{{ resolved_image | absolute_url | replace: site.url, public_origin }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ resolved_image | absolute_url }}">
+<meta name="twitter:image" content="{{ resolved_image | absolute_url | replace: site.url, public_origin }}">
 {%- endif -%}
 
 <title>{{ pretty_title }}</title>

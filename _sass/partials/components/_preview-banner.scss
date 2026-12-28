@@ -80,3 +80,23 @@ html.dark .preview-banner a,
 [data-theme="dark"] .preview-banner a {
     color: #9ecbff !important;
 }
+
+/* Use the same high-contrast warning colors in both light and dark themes. */
+html .preview-banner.test-site-banner {
+    background-color: #ffdf85 !important;
+    color: #382400 !important;
+    border-bottom: 2px solid #a65b00 !important;
+    font-weight: 600;
+}
+
+html .preview-banner.test-site-banner a {
+    color: #382400 !important;
+    font-weight: 600;
+}
+
+.test-site-banner-logo {
+    width: 28px;
+    height: 28px;
+    margin-right: 0.5em;
+    vertical-align: middle;
+}

@@ -2,6 +2,7 @@
 
 [https://gojimmypi.github.io](https://gojimmypi.github.io/)
 
+The test and development site is at [https://gojimmypi-test.github.io](https://gojimmypi-test.github.io/) on the `develop` branch.
 
 hosted by [pages.github.com/](https://pages.github.com/)
 

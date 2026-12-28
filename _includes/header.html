@@ -18,7 +18,13 @@
                    id="home_gojimmypi_logo"
                    href="{{ '/' | relative_url }}"
                    class="noline header-search__logo">
-                    <img src="{{ '/images/gojimmypi.svg' | relative_url }}" class="jimmy_logo" alt="gojimmypi logo">
+                    <!-- reminder gojimmypi-test.svg is also assigned in js/scripts.js and checked in test-site-hostname.js -->
+                    {% assign logo = '/images/gojimmypi-test.svg' %}
+                    {% if site.github.repository_nwo == 'gojimmypi/gojimmypi.github.io' and jekyll.environment == 'production' %}
+                        {% assign logo = '/images/gojimmypi.svg' %}
+                    {% endif %}
+
+                    <img src="{{ logo | relative_url }}" class="jimmy_logo" alt="gojimmypi logo">
                 </a>
             </td>
             <td align="left" width="80%" style="vertical-align: middle; border-top: none; border-bottom: none">

@@ -1,0 +1,2 @@
+# Explicit override for staging builds. Never use for production.
+url: https://gojimmypi-test.github.io

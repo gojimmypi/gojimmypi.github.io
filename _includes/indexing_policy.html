@@ -1,0 +1,12 @@
+{%- comment -%}
+Only the canonical production repository may advertise indexing.
+GitHub Pages supplies site.github.repository_nwo from PAGES_REPO_NWO.
+Do not use a staging flag or the site URL alone: the test repository
+selects its public metadata origin using repository identity.
+Missing metadata, preview builds and other repositories default to deny.
+{%- endcomment -%}
+{%- if site.github.repository_nwo == 'gojimmypi/gojimmypi.github.io' and jekyll.environment == 'production' and site.url == 'https://gojimmypi.github.io' and site.baseurl == '' and site.preview_site != true -%}
+allow
+{%- else -%}
+deny
+{%- endif -%}

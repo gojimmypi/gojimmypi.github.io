@@ -1,9 +1,15 @@
+---
+layout: null
+sitemap: false
+---
 <!doctype html>
 <html lang="en">
 <head>
+    {%- capture public_origin -%}{%- include public_origin.html -%}{%- endcapture -%}
+    {% include indexing_meta.html %}
     <meta charset="utf-8">
     <title>Redirecting to Hazard3-Doom</title>
-    <link rel="canonical" href="/Hazard3-Doom/">
+    <link rel="canonical" href="{{ '/Hazard3-Doom/' | absolute_url | replace: site.url, public_origin }}">
     <meta http-equiv="refresh" content="0; url=/Hazard3-Doom/">
     <script>
         window.location.replace(

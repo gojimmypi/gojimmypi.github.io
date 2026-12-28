@@ -4,6 +4,10 @@ last_modified_at: 2025-12-25T09:09:00-08:00
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% include indexing_meta.html %}
+    {%- capture public_origin -%}{%- include public_origin.html -%}{%- endcapture -%}
+    {% capture default_seo %}{% seo title=false %}{% endcapture %}
+    {{ default_seo | replace: site.url, public_origin }}
     <!-- _layouts/default.html -->
     {%- assign site_name = site.name | default: site.title -%}
     {%- assign raw_title = page.title | default: site_name -%}

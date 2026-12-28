@@ -1,0 +1,11 @@
+{%- assign this_github_root = site.github_baseurl  -%}
+{%- assign this_github_filename = page.path -%}
+{%- if site.github.repository_nwo == 'gojimmypi-test/gojimmypi-test.github.io' -%}
+  {%- assign this_github_root = 'https://github.com/gojimmypi-test/gojimmypi-test.github.io/' -%}
+  {%- assign this_github_page = this_github_root | append: 'tree/develop/' | append: this_github_filename -%}
+{%- elsif site.domain contains "github.io"  -%}
+  {%- assign this_github_page = this_github_root | append: 'tree/master/' | append: this_github_filename -%}
+{%- else -%}
+  {%- assign this_github_page = this_github_root | append: 'tree/gh-pages/' | append: this_github_filename -%}
+{%- endif -%}
+{{- this_github_page -}}
