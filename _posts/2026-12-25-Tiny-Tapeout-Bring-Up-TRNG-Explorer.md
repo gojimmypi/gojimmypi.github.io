@@ -104,7 +104,7 @@ You can interact with the board:
 
 And enter Python `REPL` commands directly in the browser:
 
-
+![Tiny Tapeout Commander REPL](../tinytapeout/images/Tiny-Tapeout-Commander-REPL.png)
 
 The important thing is that the clock is set to 25MHz (GDS build time warns of timing problems at higher frequencies), ymmv. 
 
