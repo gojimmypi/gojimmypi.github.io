@@ -142,7 +142,9 @@ def main():
         static_archive = (path in expected_archives and
                           not Path(path).read_bytes().startswith(b"---") and
                           Path(path).read_bytes() == page.read_bytes())
-        policy_findings = notes if static_archive else errors
+        policy_findings = errors
+        if static_archive:
+            errors.append(f"{path}: pre-rendered archive source is not portable")
         json_items = []
         for raw in meta.jsonld:
             try:
@@ -156,7 +158,7 @@ def main():
             if url.hostname in ("localhost", "127.0.0.1", "::1"):
                 errors.append(f"{path}: incorrect metadata origin {address}")
             if not meta.redirect and not address.startswith(host + "/"):
-                (notes if static_archive and args.staging and address.startswith(HOST + "/") else errors).append(f"{path}: incorrect canonical/OG URL {address}")
+                errors.append(f"{path}: incorrect canonical/OG URL {address}")
         if meta.document and not meta.redirect:
             if meta.noindex != args.staging:
                 policy_findings.append(f"{path}: incorrect robots noindex policy")
@@ -180,7 +182,7 @@ def main():
                 policy_findings.append(f"{path}: incorrect GitHub source link {source}")
         if path in expected_archives:
             visited_archives.add(path)
-            if meta.canonical != [(HOST if static_archive and args.staging else host) + public]:
+            if meta.canonical != [host + public]:
                 errors.append(f"{path}: archive canonical mismatch")
             if (public in sitemap) != (not args.staging):
                 errors.append(f"{path}: archive sitemap membership mismatch")
